@@ -45,7 +45,8 @@ const getProducts = async (filter) => {
     }
 
     const products = await Product.find(query).populate("category")
-                           .sort({ [sortBy]: order }).skip((page - 1) * limit).limit(limit * 1);  
+                           .sort({ [sortBy]: order })
+                           .skip((page - 1) * limit).limit(limit * 1);  
 
     const total = await Product.countDocuments(query);
 
