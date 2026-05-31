@@ -12,13 +12,13 @@ const createProduct = {
         name: Joi.string().required(),
         description: Joi.string().allow('', null),
         quantity: Joi.number().min(0).required(),
-        category: Joi.array().items(Joi.string().custom(objectId)).required(),
+        category: Joi.array().items(Joi.string().custom(objectId)).min(1).required(),
     })
 }
 
 const getProducts = {
     query: Joi.object().keys({
-        keyword: Joi.string(),
+        keyword: Joi.string().trim().allow('', null),
         categories: Joi.string(),
         page: Joi.number().default(1),
         limit: Joi.number().default(1),

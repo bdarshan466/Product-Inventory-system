@@ -61,7 +61,7 @@ export const productApi = baseApi.injectEndpoints({
         const result = await baseQuery({
           url: '/product',
           params: {
-            keyword: params.search || undefined,
+            keyword: params.search?.trim() || undefined,
             categories: params.categories || undefined,
             page,
             limit,
